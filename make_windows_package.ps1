@@ -61,9 +61,13 @@ cp 'C:/Program Files/SDRplay/API/x64/sdrplay_api.dll' sdrpp_windows_x64/ -ErrorA
 
 cp $build_dir/source_modules/sdrpp_server_source/Release/sdrpp_server_source.dll sdrpp_windows_x64/modules/
 
+cp $build_dir/source_modules/soapy_source/Release/soapy_source.dll sdrpp_windows_x64/modules/
+cp 'C:/Program Files/PothosSDR/bin/SoapySDR.dll' sdrpp_windows_x64/
+
 cp $build_dir/source_modules/spyserver_source/Release/spyserver_source.dll sdrpp_windows_x64/modules/
 
-# cp $build_dir/source_modules/usrp_source/Release/usrp_source.dll sdrpp_windows_x64/modules/
+cp $build_dir/source_modules/usrp_source/Release/usrp_source.dll sdrpp_windows_x64/modules/
+cp 'C:/Program Files/PothosSDR/bin/uhd.dll' sdrpp_windows_x64/
 
 
 # Copy sink modules
@@ -71,6 +75,9 @@ cp $build_dir/sink_modules/audio_sink/Release/audio_sink.dll sdrpp_windows_x64/m
 cp "C:/Program Files (x86)/RtAudio/bin/rtaudio.dll" sdrpp_windows_x64/
 
 cp $build_dir/sink_modules/network_sink/Release/network_sink.dll sdrpp_windows_x64/modules/
+
+cp $build_dir/sink_modules/new_portaudio_sink/Release/new_portaudio_sink.dll sdrpp_windows_x64/modules/
+cp 'C:/vcpkg/installed/x64-windows/bin/portaudio.dll' sdrpp_windows_x64/
 
 
 # Copy decoder modules
