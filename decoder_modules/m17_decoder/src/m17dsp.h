@@ -8,6 +8,7 @@
 #include <codec2.h>
 #include <golay24.h>
 #include <lsf_decode.h>
+#include <chrono>
 
 extern "C" {
 #include <correct.h>

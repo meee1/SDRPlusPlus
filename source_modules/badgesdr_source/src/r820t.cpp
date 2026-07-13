@@ -23,6 +23,7 @@
 #include <string.h>
 #include "r820t.h"
 #include <thread>
+#include <chrono>
 
 static int r820t_read_cache_reg(r820t_priv_t *priv, int reg);
 

@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <dsp/types.h>
 #include <signal_path/signal_path.h>
+#include <chrono>
 #include <gui/smgui.h>
 #include <utils/optionlist.h>
 #include "dsp/compression/sample_stream_compressor.h"

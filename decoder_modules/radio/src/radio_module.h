@@ -4,6 +4,7 @@
 #include <gui/gui.h>
 #include <gui/style.h>
 #include <signal_path/signal_path.h>
+#include <chrono>
 #include <config.h>
 #include <dsp/chain.h>
 #include <dsp/noise_reduction/noise_blanker.h>

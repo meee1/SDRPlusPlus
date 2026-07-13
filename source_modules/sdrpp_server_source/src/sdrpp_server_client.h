@@ -8,6 +8,7 @@
 #include <atomic>
 #include <map>
 #include <vector>
+#include <chrono>
 #include <dsp/compression/sample_stream_decompressor.h>
 #include <dsp/sink.h>
 #include <dsp/routing/stream_link.h>

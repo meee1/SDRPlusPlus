@@ -4,6 +4,7 @@
 #include <gui/gui.h>
 #include <gui/style.h>
 #include <core.h>
+#include <chrono>
 #include <discord_rpc.h>
 #include <thread>
 #include <radio_interface.h>
