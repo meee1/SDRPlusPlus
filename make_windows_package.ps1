@@ -68,6 +68,12 @@ cp $build_dir/source_modules/spyserver_source/Release/spyserver_source.dll sdrpp
 
 cp $build_dir/source_modules/usrp_source/Release/usrp_source.dll sdrpp_windows_x64/modules/
 cp 'C:/Program Files/PothosSDR/bin/uhd.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_date_time-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_filesystem-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_regex-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_serialization-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_thread-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
+cp 'C:/Program Files/PothosSDR/bin/boost_system-vc140-mt-x64-1_67.dll' sdrpp_windows_x64/
 
 
 # Copy sink modules
