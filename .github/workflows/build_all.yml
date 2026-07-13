@@ -69,19 +69,19 @@ jobs:
           id: vcpkg-version
           run: echo "sha=$(git -C C:/vcpkg rev-parse HEAD)" >> $env:GITHUB_OUTPUT
 
-        - name: Cache vcpkg downloads
-          uses: actions/cache@v4
+        - name: Restore vcpkg downloads cache
+          id: vcpkg-downloads-cache
+          uses: actions/cache/restore@v4
           with:
               path: C:/vcpkg/downloads
               key: vcpkg-downloads-${{ runner.os }}-${{ steps.vcpkg-version.outputs.sha }}-fftw3-glfw3-portaudio-zstd-libusb-spdlog-boost
-              save-always: true
 
-        - name: Cache vcpkg binary cache
-          uses: actions/cache@v4
+        - name: Restore vcpkg binary cache
+          id: vcpkg-bincache-cache
+          uses: actions/cache/restore@v4
           with:
               path: C:/Users/runneradmin/AppData/Local/vcpkg/archives
               key: vcpkg-bincache-${{ runner.os }}-${{ steps.vcpkg-version.outputs.sha }}-fftw3-glfw3-portaudio-zstd-libusb-spdlog-boost
-              save-always: true
 
         - name: Install vcpkg dependencies
           run: vcpkg install fftw3:x64-windows glfw3:x64-windows portaudio:x64-windows zstd:x64-windows libusb:x64-windows spdlog:x64-windows boost:x64-windows
@@ -105,6 +105,20 @@ jobs:
         - name: Build
           working-directory: ${{runner.workspace}}/build
           run: cmake --build . --config Release --verbose
+
+        - name: Save vcpkg downloads cache
+          if: always() && steps.vcpkg-downloads-cache.outputs.cache-hit != 'true'
+          uses: actions/cache/save@v4
+          with:
+              path: C:/vcpkg/downloads
+              key: ${{ steps.vcpkg-downloads-cache.outputs.cache-primary-key }}
+
+        - name: Save vcpkg binary cache
+          if: always() && steps.vcpkg-bincache-cache.outputs.cache-hit != 'true'
+          uses: actions/cache/save@v4
+          with:
+              path: C:/Users/runneradmin/AppData/Local/vcpkg/archives
+              key: ${{ steps.vcpkg-bincache-cache.outputs.cache-primary-key }}
 
         - name: Create Archive
           working-directory: ${{runner.workspace}}
